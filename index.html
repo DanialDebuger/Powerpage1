@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>گفتگوی مدرن | نقش‌های جنسیتی در دنیای امروز</title>
+  <!-- فونت مدرن فارسی Vazirmatn -->
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f7f9fc 0%, #eef2f7 100%);
+      font-family: 'Vazirmatn', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #1e2a3e;
+      line-height: 1.5;
+      padding: 2rem 1.5rem;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* هدر اصلی */
+    .hero {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #1e2a3e, #2c5f8a);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.5px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #4a627a;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* کارت‌های شیشه‌ای */
+    .card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(4px);
+      border-radius: 2rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(0, 0, 0, 0.02);
+      padding: 1.8rem;
+      margin-bottom: 2rem;
+      transition: all 0.2s ease;
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 24px 40px rgba(0, 0, 0, 0.08);
+      background: rgba(255, 255, 255, 0.95);
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      border-right: 6px solid #2c5f8a;
+      padding-right: 1rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: #1e2a3e;
+    }
+
+    .section-title i {
+      color: #2c5f8a;
+      font-size: 1.6rem;
+    }
+
+    .badge-modern {
+      background: #e2eaf1;
+      padding: 0.2rem 0.8rem;
+      border-radius: 60px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #1e4a6e;
+      display: inline-block;
+    }
+
+    /* شبکه واژگان */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .vocab-card {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 1rem 1.2rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+      border: 1px solid #e9edf2;
+      transition: all 0.2s;
+    }
+
+    .vocab-card strong {
+      font-size: 1.2rem;
+      color: #1e4663;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .vocab-card .example {
+      font-size: 0.85rem;
+      color: #5b6f88;
+      margin-top: 0.4rem;
+      font-style: italic;
+    }
+
+    /* لیست سوالات */
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .q-item {
+      background: #ffffffcc;
+      padding: 0.8rem 1rem;
+      border-radius: 1.2rem;
+      font-weight: 500;
+      display: flex;
+      align-items: baseline;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      border: 1px solid #dce5ec;
+    }
+
+    .q-num {
+      background: #2c5f8a20;
+      width: 2rem;
+      height: 2rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 60px;
+      font-weight: 700;
+      color: #1e4a6e;
+    }
+
+    /* مقیاس موافق/مخالف */
+    .scale-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.7rem;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+
+    .scale-text {
+      flex: 2;
+      font-weight: 500;
+    }
+
+    .scale-buttons {
+      display: flex;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    .scale-btn {
+      background: #f0f4f9;
+      padding: 0.3rem 0.9rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #2c3e50;
+      cursor: default;
+      transition: 0.1s;
+    }
+
+    .scale-btn.active-left {
+      background: #1e4663;
+      color: white;
+    }
+
+    /* فقط برای نمایش ظاهر تعاملی (غیرفعال) ولی حس خوب */
+    .roleplay-card {
+      background: #eef3fa;
+      border-radius: 1.2rem;
+      padding: 1.2rem;
+      margin-top: 1rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 0 1rem;
+      color: #6c86a3;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 1rem;
+      }
+      .card {
+        padding: 1.2rem;
+      }
+      .section-title {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <h1><i class="fas fa-comments"></i> گفتگوی مدرن</h1>
+    <p>نقش‌های جنسیتی · کلیشه‌ها · آینده برابری | فضایی برای گفتگوهای عمیق و صمیمانه</p>
+    <div class="badge-modern" style="margin-top: 12px;">✨ همراه با واژگان + سوالات بحث برانگیز + سناریوهای نقش‌آفرینی</div>
+  </div>
+
+  <!-- ========== بخش ۱: واژگان کلیدی ========= -->
+  <div class="card">
+    <div class="section-title">
+      <i class="fas fa-book-open"></i>
+      <span>واژگان پایه‌ای و مدرن</span>
+    </div>
+    <div class="vocab-grid">
+      <div class="vocab-card"><strong>کلیشه (stereotype)</strong> ایده ثابت درباره یک گروه.<br><span class="example">مثال: گریه نکردن مردها یک کلیشه مضر است.</span></div>
+      <div class="vocab-card"><strong>برابری (equality)</strong> حقوق و فرصت‌های یکسان.<br><span class="example">مبارزه برای برابری جنسیتی در کار.</span></div>
+      <div class="vocab-card"><strong>جنسیت‌زدگی (sexism)</strong> رفتار ناعادلانه بر اساس جنسیت.<br><span class="example">استخدام نکردن زن به خاطر زن بودنش.</span></div>
+      <div class="vocab-card"><strong>مردانه / زنانه</strong> ویژگی‌های سنتی (قدرت / ظرافت).<br><span class="example">جامعه گاهی ما را در قالب می‌ریزد.</span></div>
+      <div class="vocab-card"><strong>مستقل (independent)</strong> توانایی انجام کارها بدون کمک.<br><span class="example">او از نظر مالی مستقل است.</span></div>
+      <div class="vocab-card"><strong>فشار (pressure)</strong> انتظار شدید برای انجام کاری.<br><span class="example">مردان برای درآمد بالا تحت فشارند.</span></div>
+      <div class="vocab-card"><strong>نان‌آور (breadwinner)</strong> کسی که درآمد خانواده را تأمین می‌کند.<br><span class="example">امروز هر دو طرف می‌توانند نان‌آور باشند.</span></div>
+      <div class="vocab-card"><strong>پدر خانه‌دار</strong> پدری که برای بچه‌ها در خانه می‌ماند.<br><span class="example">در حال رایج‌تر شدن.</span></div>
+    </div>
+  </div>
+
+  <!-- ========== ۲. سوالات پرانرژی بحث (صفحات ۹ و ۱۰) ========= -->
+  <div class="card">
+    <div class="section-title">
+      <i class="fas fa-question-circle"></i>
+      <span>سوالات جرقه‌زن · کوتاه و مستقیم</span>
+    </div>
+    <div class="questions-list">
+      <div class="q-item"><span class="q-num">۱</span> آیا زنان ذاتاً مراقبان بهتری هستند؟</div>
+      <div class="q-item"><span class="q-num">۲</span> آیا مردها به اندازه زنان غیبت می‌کنند؟</div>
+      <div class="q-item"><span class="q-num">۴</span> آیا امروزه زن بودن سخت‌تر است یا مرد بودن؟</div>
+      <div class="q-item"><span class="q-num">۷</span> آیا جوانمردی (باز کردن در، ...) منسوخ شده؟</div>
+      <div class="q-item"><span class="q-num">۱۰</span> آیا پسر بچه لباس دخترانه بپوشد اشکال دارد؟</div>
+      <div class="q-item"><span class="q-num">۱۵</span> آیا ارتقاء شغلی برای مردان آسان‌تر است؟</div>
+      <div class="q-item"><span class="q-num">۲۰</span> آیا یک مرد می‌تواند واقعاً فمینیست باشد؟</div>
+      <div class="q-item"><span class="q-num">۲۹</span> آیا قابل قبول است که زن نان‌آور اصلی باشد؟</div>
+      <div class="q-item"><span class="q-num">۳۰</span> آیا اسباب‌بازی‌های بدون جنسیت کودکان را سردرگم می‌کند؟</div>
+    </div>
+    <div class="badge-modern" style="margin-top: 12px;">⚡ شلیک سریع: بله یا خیر؟</div>
+    <div class="questions-list" style="margin-top: 12px;">
+      <div class="q-item">آیا مردان مجرد شادتر از متاهل‌اند؟</div>
+      <div class="q-item">آیا مردان برای قوی‌تر دیده شدن، احساسات را پنهان می‌کنند؟</div>
+      <div class="q-item">آیا شبکه‌های اجتماعی کلیشه‌ها را بدتر می‌کنند؟</div>
+      <div class="q-item">آیا در این قرن به برابری واقعی رسیده‌ایم؟</div>
+    </div>
+  </div>
+
+  <!-- ========= ۳. کاوش عمیق (چراها) ========= -->
+  <div class="card">
+    <div class="section-title">
+      <i class="fas fa-microscope"></i>
+      <span>کاوش عمیق · کشف دلیل‌ها</span>
+    </div>
+    <div class="questions-list">
+      <div class="q-item">چگونه والدین کودک بدون سوگیری جنسیتی تربیت کنند؟</div>
+      <div class="q-item">چه چیزی یک محیط کار را واقعاً برابر می‌کند؟</div>
+      <div class="q-item">چرا مردان کم درباره سلامت روانشان حرف می‌زنند؟</div>
+      <div class="q-item">مردانگی سمی چگونه به خود مردان آسیب می‌زند؟</div>
+      <div class="q-item">چرا زنان در علم و فناوری کمتر دیده می‌شوند؟</div>
+      <div class="q-item">وقتی زن دو برابر همسرش درآمد دارد چه می‌شود؟</div>
+      <div class="q-item">نقش‌های جنسیتی ۵۰ سال دیگر چگونه خواهد بود؟</div>
+    </div>
+  </div>
+
+  <!-- ========= ۴. جملات بحث‌برانگیز با مقیاس (تعاملی نمایشی) ========= -->
+  <div class="card">
+    <div class="section-title">
+      <i class="fas fa-balance-scale"></i>
+      <span>موضع‌گیری: تا چه حد موافقی؟</span>
+    </div>
+    <div class="scale-row">
+      <span class="scale-text">مردان امروزه فشار اجتماعی بیشتری از زنان تحمل می‌کنند.</span>
+      <div class="scale-buttons"><span class="scale-btn">کاملا مخالف</span><span class="scale-btn">مخالف</span><span class="scale-btn">معلق</span><span class="scale-btn">موافق</span><span class="scale-btn">کاملا موافق</span></div>
+    </div>
+    <div class="scale-row">
+      <span class="scale-text">زن هرگز نمی‌تواند «همه چیز را با هم داشته باشد» (شغل، خانواده، ...)</span>
+      <div class="scale-buttons"><span class="scale-btn">کاملا مخالف</span><span class="scale-btn">مخالف</span><span class="scale-btn">معلق</span><span class="scale-btn">موافق</span><span class="scale-btn">کاملا موافق</span></div>
+    </div>
+    <div class="scale-row">
+      <span class="scale-text">فمینیسم خیلی دور شده و اکنون مردان را تنبیه می‌کند.</span>
+      <div class="scale-buttons"><span class="scale-btn">کاملا مخالف</span><span class="scale-btn">مخالف</span><span class="scale-btn">معلق</span><span class="scale-btn">موافق</span><span class="scale-btn">کاملا موافق</span></div>
+    </div>
+    <div class="scale-row">
+      <span class="scale-text">مردان ذاتاً برای مشاغل پراسترس شرکتی مناسب‌ترند.</span>
+      <div class="scale-buttons"><span class="scale-btn">کاملا مخالف</span><span class="scale-btn">مخالف</span><span class="scale-btn">معلق</span><span class="scale-btn">موافق</span><span class="scale-btn">کاملا موافق</span></div>
+    </div>
+    <div class="scale-row">
+      <span class="scale-text">شکاف دستمزدی جنسیتی افسانه‌ای بیش نیست.</span>
+      <div class="scale-buttons"><span class="scale-btn">کاملا مخالف</span><span class="scale-btn">مخالف</span><span class="scale-btn">معلق</span><span class="scale-btn">موافق</span><span class="scale-btn">کاملا موافق</span></div>
+    </div>
+    <div class="scale-row">
+      <span class="scale-text">باید جنسیت لباس و اسباب‌بازی را کاملاً کنار بگذاریم.</span>
+      <div class="scale-buttons"><span class="scale-btn">کاملا مخالف</span><span class="scale-btn">مخالف</span><span class="scale-btn">معلق</span><span class="scale-btn">موافق</span><span class="scale-btn">کاملا موافق</span></div>
+    </div>
+    <div class="badge-modern">💬 نکته: هرکدام از این جملات می‌تواند یک مناظره ۵ دقیقه‌ای بسازد!</div>
+  </div>
+
+  <!-- ========= ۵. چالش نقش معکوس و سناریوهای نقش‌آفرینی ========= -->
+  <div class="card">
+    <div class="section-title">
+      <i class="fas fa-theater-masks"></i>
+      <span>نقش معکوس · در کفش دیگری قدم بگذار</span>
+    </div>
+    <div class="roleplay-card">
+      <strong>🎭 سناریو A: ترفیع از دست رفته</strong><br>
+      زن کارمند: «احساس می‌کنم به خاطر ازدواج اخیرم ترفیع نگرفتم» – رئیس مرد: «تصمیم فقط بر اساس تجربه بود نه جنسیت»<br>
+      <span class="badge-modern">بحث کنید: آیا سوگیری ناخودآگاه وجود دارد؟</span>
+    </div>
+    <div class="roleplay-card">
+      <strong>🧹 سناریو B: تقسیم کار خانه</strong><br>
+      شوهر (۵۰ ساعت کار در هفته) : «حق من است که آخر هفته استراحت کنم» – همسر (تمام‌وقت) : «شیفت دوم خسته‌ام کرده، خانه را تقسیم کنیم»<br>
+      <span class="badge-modern">چطور به توافق می‌رسید؟</span>
+    </div>
+    <div class="roleplay-card">
+      <strong>🎁 سناریو C: فروشگاه اسباب‌بازی</strong><br>
+      پدربزرگ سنتی عروسک صورتی می‌خرد، والد مدرن می‌خواهد کیت علمی بخرند.<br>
+      <span class="badge-modern">آیا کلیشه از کودکی شروع می‌شود؟</span>
+    </div>
+    <div class="roleplay-card">
+      <strong>💶 سناریو D: صورت حساب شام اول</strong><br>
+      مرد سنتی اصرار به پرداخت کامل دارد – زن مستقل خواهان ۵۰/۵۰ است.<br>
+      <span class="badge-modern">جوانمردی یا برابری؟</span>
+    </div>
+  </div>
+
+  <!-- ========= ۶. چالش‌های صحبت کردن ========= -->
+  <div class="card">
+    <div class="section-title">
+      <i class="fas fa-clock"></i>
+      <span>در برابر زمان · چالش‌های گفتگو</span>
+    </div>
+    <div class="questions-list">
+      <div class="q-item">🎬 **نقد رسانه‌ای** : فیلم یا سریالی که پر از کلیشه جنسیتی است را تحلیل کن.</div>
+      <div class="q-item">⏳ **مسافر زمان** : سه تغییر بزرگ در برابری جنسیتی را به کسی از سال ۱۹۲۰ توضیح بده.</div>
+      <div class="q-item">🔄 **نقش معکوس** : سخت‌ترین بخش متعلق بودن به جنس مخالف در جامعه امروز چیست؟</div>
+      <div class="q-item">🌟 **آینده ایده‌آل** : جهان ۲۰۵۰ را تصور کن که کاملاً برابر است؛ خانواده‌ها و محل‌های کار چطورند؟</div>
+    </div>
+  </div>
+
+  <!-- ========= ۷. بحث داغ - آیا اینها تغییر کرده؟ ========= -->
+  <div class="card">
+    <div class="section-title">
+      <i class="fas fa-chart-line"></i>
+      <span>تغییرات و باورهای سنتی · گفتگوی عمیق</span>
+    </div>
+    <div class="questions-list">
+      <div class="q-item">آیا کلیشه‌های جنسیتی در کشور ما تغییر کرده؟</div>
+      <div class="q-item">آیا مردانگی در حال تعریف دوباره است؟</div>
+      <div class="q-item">آیا از زنان بیشتر بر اساس ظاهرشان قضاوت می‌شود؟</div>
+      <div class="q-item">آیا مردان فقط برای درآمدشان ارزش دارند؟</div>
+      <div class="q-item">چه کسی فشار اجتماعی بیشتری دارد؟ (زن یا مرد)</div>
+    </div>
+  </div>
+
+  <!-- ========= ۸. تأمل و تکالیف مدرن ========= -->
+  <div class="card">
+    <div class="section-title">
+      <i class="fas fa-pen-fancy"></i>
+      <span>تأمل نهایی · با هم به جلو</span>
+    </div>
+    <p style="margin-bottom: 1rem;">✨ بعد از این گفتگوها، تعریف تو از نقش‌های جنسیتی تغییر کرد؟ یک ارزش سنتی که می‌خواهی نگه داری چیست و یک ارزش مدرن که می‌پذیری؟</p>
+    <div class="badge-modern" style="display: block; margin-bottom: 12px;">📌 مهم‌ترین درس برای نسل بعد: .............</div>
+    <div class="badge-modern" style="background:#ffe6e6;">🎙️ تکلیف صوتی: ۲ دقیقه درباره یکی از جملات بحث‌برانگیز صحبت کن (حداقل ۵ واژه از بخش واژگان)</div>
+    <div class="badge-modern" style="background:#e0f0e8;">✍️ تکلیف نوشتاری: ۱۵۰ کلمه «چه کسی فشار اجتماعی بیشتری در کشور من دارد؟»</div>
+    <div class="badge-modern" style="background:#e0e7ff;">🎭 آماده مناظره: سه استدلال مخالف قوی برای یک موضع انتخاب کن.</div>
+    <footer style="margin-top: 1.2rem;">
+      <i class="fas fa-heart" style="color:#c44569;"></i> برای گفتگوی باز و بدون قضاوت
+    </footer>
+  </div>
+</div>
+</body>
+</html>
